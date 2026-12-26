@@ -55,12 +55,9 @@ export function Picker({
         {list.map((f) => (
           <button
             key={f.file}
+            aria-label={f.name}
             aria-pressed={value === f.name}
-            onClick={() => {
-              select(f.name)
-              setQuery('')
-              grid.current?.scrollTo(0, 0)
-            }}
+            onClick={() => select(f.name)}
           >
             <Icon name={f.name} />
             <span>{f.name}</span>

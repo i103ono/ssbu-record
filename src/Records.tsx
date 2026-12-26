@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PowerChart } from './PowerChart.tsx'
 import { Icon } from './controls.tsx'
 import { byOpponent, csv, format, powerChange, stats, type Data, type Match } from './model.ts'
 
@@ -68,10 +69,9 @@ export function History({ matches, menu }: MatchListProps) {
   )
 }
 
-function Analysis({ matches }: { matches: Match[] }) {
+function Opponents({ matches }: { matches: Match[] }) {
   return (
     <>
-      <Board matches={matches} mode="分析" />
       <h2>対戦相手別の勝率</h2>
       <div className="list">
         {byOpponent(matches).map((group) => (
@@ -92,8 +92,18 @@ function Analysis({ matches }: { matches: Match[] }) {
   )
 }
 
-export function Records({ matches, menu, page }: MatchListProps & { page: '分析' | '履歴' }) {
+export function Records({
+  data,
+  menu,
+  page,
+}: {
+  data: Data
+  menu: MatchListProps['menu']
+  page: '分析' | '履歴'
+}) {
   const [filter, setFilter] = useState('')
+  const { matches } = data
+  const names = [...new Set(matches.map((m) => m.myChar))]
   const filtered = matches.filter((m) => !filter || m.myChar === filter)
   return (
     <>
@@ -104,7 +114,7 @@ export function Records({ matches, menu, page }: MatchListProps & { page: '分�
         onChange={(e) => setFilter(e.target.value)}
       >
         <option value="">すべての使用キャラ</option>
-        {[...new Set(matches.map((m) => m.myChar))].map((n) => (
+        {names.map((n) => (
           <option key={n}>{n}</option>
         ))}
       </select>
@@ -113,7 +123,11 @@ export function Records({ matches, menu, page }: MatchListProps & { page: '分�
       ) : page === '履歴' ? (
         <History matches={filtered} menu={menu} />
       ) : (
-        <Analysis matches={filtered} />
+        <>
+          <Board matches={filtered} mode="分析" />
+          <PowerChart data={data} filter={filter} names={names} />
+          <Opponents matches={filtered} />
+        </>
       )}
     </>
   )

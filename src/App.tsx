@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
-import { Icon, Modal, Picker, Results, Saved } from './controls.tsx'
+import { Icon, Picker, Results, Saved } from './controls.tsx'
 import { Power } from './Power.tsx'
 import { Board, History, Records, Settings } from './Records.tsx'
+import { FighterDialog } from './FighterDialog.tsx'
 import { MatchDialog } from './MatchDialog.tsx'
 import { Navigation, type Page } from './Navigation.tsx'
 import {
@@ -151,7 +152,16 @@ function Battle({
       </div>
       <Board mode="対戦" matches={matches} />
       <div className="row opponents">
-        <h2>{enemy ? '対 ' + enemy : '対戦相手'}</h2>
+        <h2 className="fighter-name" aria-live="polite">
+          {enemy ? (
+            <>
+              <Icon name={enemy} />
+              <span>{enemy}</span>
+            </>
+          ) : (
+            '対戦相手'
+          )}
+        </h2>
         <button disabled={!last?.enemyChar} onClick={() => setEnemy(last?.enemyChar ?? '')}>
           前のキャラと再戦
         </button>
@@ -317,7 +327,7 @@ export function App(props: AppProps) {
         {(page === '分析' || page === '履歴') && (
           <>
             {session && <button onClick={() => go('結果')}>今回の戦績へ</button>}
-            <Records matches={data.matches} menu={menu} page={page} />
+            <Records data={data} menu={menu} page={page} />
           </>
         )}
         {page === '設定' && <Settings data={data} cloud={!!props.cloud} />}
@@ -329,23 +339,21 @@ export function App(props: AppProps) {
         }}
       />
       {popup === 'fighter' && (
-        <Modal title="使用キャラを変更" close={close}>
-          {session && <small>変更すると今の集計を終了し、新しいキャラで集計を始めます。</small>}
-          <Picker
-            value={data.favorite}
-            select={(name) => {
-              if (name === data.favorite) return close()
-              save(
-                (d) => changeFighter(d, name),
-                () => {
-                  setEnd('')
-                  close()
-                },
-              )
-            }}
-          />
-          {warning}
-        </Modal>
+        <FighterDialog
+          data={data}
+          close={close}
+          error={error}
+          endDraft={end}
+          confirm={(change) =>
+            save(
+              (d) => changeFighter(d, change),
+              () => {
+                if (session) go('対戦')
+                close()
+              },
+            )
+          }
+        />
       )}
       {popup && popup !== 'fighter' && (
         <MatchDialog

@@ -503,3 +503,76 @@ dialog .stack {
     display: none;
   }
 }
+.fighter-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fighter-name img {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.opponents .fighter-name:has(img) {
+  font-size: 0.97rem;
+  color: var(--blue);
+  line-height: 1.35;
+}
+.grid button[aria-pressed='true'] {
+  position: relative;
+}
+.grid button[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  line-height: 17px;
+  width: 17px;
+  border-radius: 50%;
+}
+.trend {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.trend select {
+  flex: 1;
+  min-width: 0;
+}
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reading strong {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.reading b {
+  color: var(--blue);
+}
+.plot {
+  width: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+  display: block;
+}
+.plot text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.chart-controls {
+  text-align: center;
+}
+.chart-controls button {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+}

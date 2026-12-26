@@ -97,10 +97,10 @@ test('誤入力の修正・取り消しで元の履歴を壊さず、相手別�
 test('キャラを変えると前の試合が残り、戦闘力はキャラ別に復元される', () => {
   const first = finish(begin(emptyData(), '123'), '200')
   const next = record(begin(first, '200'), 'クラウド', 'win')
-  const switched = changeFighter(next, 'リンク')
+  const switched = changeFighter(next, { name: 'リンク' })
   assert.equal(activeSession(switched).start, null)
   assert.equal(switched.matches[0].myChar, 'マリオ')
-  const last = changeFighter(finish(switched, '300'), 'マリオ')
+  const last = changeFighter(finish(switched, '300'), { name: 'マリオ' })
   assert.equal(previous(last, 'リンク'), 300)
   assert.equal(previous(last, 'マリオ'), 200)
 })

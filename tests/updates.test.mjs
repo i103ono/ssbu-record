@@ -89,7 +89,7 @@ test('試合ごとの終了値をCSV・次戦開始値・次回開始値に反�
   assert.equal(previous(complete, 'マリオ'), 150)
   assert.match(csv(complete), /"100","120"/)
   assert.match(csv(complete), /"120","150"/)
-  assert.equal(activeSession(changeFighter(second, 'リンク')).mode, 'match')
+  assert.equal(activeSession(changeFighter(second, { name: 'リンク' })).mode, 'match')
 })
 test('履歴で修正すると次戦の開始値と最後の試合の終了値を再計算する', () => {
   const update = (data, index, n) =>

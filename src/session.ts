@@ -2,6 +2,7 @@ import {
   localDate,
   parsePower,
   previous,
+  revise,
   type Data,
   type Match,
   type Result,
@@ -45,13 +46,25 @@ export function finish(data: Data, value: string): Data {
   return { ...data, sessions }
 }
 
-export function changeFighter(data: Data, name: string): Data {
+export type FighterChange = { name: string; start?: string; end?: string }
+
+export function changeFighter(data: Data, { name, start, end }: FighterChange): Data {
   if (data.favorite === name) return data
   const current = activeSession(data)
   if (!current) return { ...data, favorite: name }
-  // World power belongs to one fighter. Keep earlier matches in their own session.
-  const switched = { ...finish(data, ''), favorite: name }
-  return begin(switched, String(previous(switched, name) ?? ''), current.mode)
+  // Save both sides of the switch together. Invalid input leaves the active session intact.
+  let updated = data
+  if (current.mode === 'match' && end !== undefined) {
+    const last = data.matches.findLast((m) => m.session === current.id)
+    if (last)
+      updated = revise(data, last.id, {
+        enemyChar: last.enemyChar,
+        result: last.result,
+        endPower: parsePower(end),
+      })
+  }
+  const switched = { ...finish(updated, end ?? ''), favorite: name }
+  return begin(switched, start ?? String(previous(switched, name) ?? ''), current.mode)
 }
 
 export function record(data: Data, enemyChar: string, result: Result): Data {
