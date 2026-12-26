@@ -480,16 +480,12 @@
     "romaji": "せふぃろす"
   },
   {
-    "name": "ホムラ",
-    "file": "homura",
-    "yomi": "ほむら",
-    "romaji": "ほむら"
-  },
-  {
-    "name": "ヒカリ",
-    "file": "hikari",
-    "yomi": "ひかり",
-    "romaji": "ひかり"
+    "name": "ホムラ&ヒカリ",
+    "file": "homura_hikari",
+    "extension": "svg",
+    "yomi": "ほむらひかり",
+    "romaji": "homura hikari",
+    "alias": "ホムヒカ"
   },
   {
     "name": "カズヤ",
